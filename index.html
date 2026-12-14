@@ -3,18 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой сайт</title>
-    <!-- Подключаем аналог Comic Sans для всех устройств -->
+    <title>ПОРТАЛ В ПЮРЕ</title>
+    <!-- Подключаем кривой шрифт Neucha с кириллицей -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
     <main>
         <h1 class="rainbow">ПОРТАЛ В ПЮРЕ</h1>
-        <p class="rainbow">Сайт находится в стадии вечной разработки. Осторожно: злой хряк!"</p>
-        <img src="pure_dog_emacs.jpg" alt="Пюре" width="300">
+        <br>
+        <p class="rainbow">Сайт находится в стадии вечной разработки. Осторожно: злой хряк!</p>
+
+        <!-- 1. Такса-батут (крутится на 360 градусов при клике/тапе) -->
+        <img src="pure_dog_emacs.jpg" alt="Пюре" width="300" id="taksa" style="cursor: pointer; transition: transform 0.5s ease; user-select: none;">
+
+        <br>
+
+        <!-- 2. Убегающая кнопка (уворачивается от курсора и пальца на телефоне) -->
+        <button id="runaway-btn" style="font-family: 'Neucha', cursive; font-size: 20px; padding: 10px 20px; background: #c0c0c0; border: 3px outset #ffffff; cursor: pointer; position: relative; transition: 0.1s; touch-action: manipulation;">
+            💾 Скачать ПЮРЕ.exe (2.4 МБ)
+        </button>
     </main>
+
+    <script>
+        // --- Скрипт 1: Такса делает сальто ---
+        let angle = 0;
+        const taksa = document.getElementById('taksa');
+        taksa.addEventListener('click', function() {
+            angle += 360;
+            this.style.transform = `rotate(${angle}deg) scale(1.2)`;
+            setTimeout(() => {
+                this.style.transform = `rotate(${angle}deg) scale(1)`;
+            }, 300);
+        });
+
+        // --- Скрипт 2: Убегающая кнопка ---
+        const btn = document.getElementById('runaway-btn');
+        let escapes = 0;
+
+        function moveBtn(e) {
+            if (e.type === 'touchstart') {
+                e.preventDefault();
+            }
+            escapes++;
+            if (escapes >= 5) {
+                alert('ОШИБКА 666: Адский хряк заблокировал скачивание пюре!');
+                escapes = 0;
+                btn.style.transform = 'translate(0px, 0px)';
+                return;
+            }
+            const maxX = Math.min(120, window.innerWidth / 4);
+            const maxY = 120;
+            const x = (Math.random() * 2 - 1) * maxX;
+            const y = (Math.random() * 2 - 1) * maxY;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        btn.addEventListener('mouseover', moveBtn);
+        btn.addEventListener('touchstart', moveBtn, { passive: false });
+        btn.addEventListener('click', () => {
+            alert('ОШИБКА 666: Адский хряк заблокировал скачивание пюре!');
+        });
+
+        // --- Скрипт 3: След из эмодзи за курсором и пальцем ---
+        const emojis = ['🥔', '🔥', '🐷', '🌭', '⚡'];
+        function spawnEmoji(x, y) {
+            if (Math.random() > 0.35) return;
+            const el = document.createElement('span');
+            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            el.style.position = 'fixed';
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            el.style.fontSize = '26px';
+            el.style.pointerEvents = 'none';
+            el.style.zIndex = '9999';
+            el.style.transition = 'all 1s ease-out';
+            document.body.appendChild(el);
+
+            setTimeout(() => {
+                el.style.transform = 'translateY(-40px) scale(0.2)';
+                el.style.opacity = '0';
+            }, 20);
+
+            setTimeout(() => el.remove(), 1000);
+        }
+
+        document.addEventListener('mousemove', (e) => spawnEmoji(e.clientX, e.clientY));
+        document.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                spawnEmoji(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        });
+    </script>
 </body>
 </html>
